@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrostWrite | Create stories. Discover worlds.</title>
+<style>
+:root{
+  --bg:#090718;--panel:rgba(22,18,48,.78);--panel2:rgba(31,25,65,.82);
+  --text:#f7f5ff;--muted:#b7b1d0;--purple:#8b5cf6;--blue:#4f7cff;
+  --cyan:#5ee7ff;--pink:#ff72c6;--line:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);
+background:radial-gradient(circle at 15% 10%,rgba(139,92,246,.22),transparent 30%),radial-gradient(circle at 90% 15%,rgba(79,124,255,.2),transparent 30%),linear-gradient(135deg,#090718 0%,#11102d 45%,#0a1634 100%);min-height:100vh}
+button,input,textarea,select{font:inherit}.container{width:min(1160px,92%);margin:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(9,7,24,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;gap:28px}.logo{font-size:24px;font-weight:900;letter-spacing:-1px;margin-right:auto}
+.logo span{background:linear-gradient(90deg,#b28cff,#61d9ff);-webkit-background-clip:text;color:transparent}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}.nav a:hover{color:#fff}
+.btn{border:0;border-radius:14px;padding:13px 20px;font-weight:800;color:#fff;cursor:pointer;transition:.2s;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(135deg,var(--purple),var(--blue))}
+.secondary{background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.hero{padding:92px 0 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:55px;align-items:center}
+.badge{display:inline-flex;gap:8px;padding:8px 12px;border:1px solid rgba(139,92,246,.35);background:rgba(139,92,246,.1);border-radius:999px;color:#d9cbff;font-size:13px;font-weight:700}
+h1{font-size:clamp(45px,7vw,76px);line-height:.98;letter-spacing:-4px;margin:20px 0}
+.gradient{background:linear-gradient(100deg,#fff,#cdbbff 48%,#65ddff);-webkit-background-clip:text;color:transparent}
+.hero p{font-size:18px;line-height:1.7;color:var(--muted);max-width:650px}.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.glow-card{background:linear-gradient(145deg,rgba(36,27,76,.9),rgba(15,21,50,.85));border:1px solid var(--line);border-radius:28px;padding:25px;box-shadow:0 30px 80px rgba(55,36,160,.25)}
+.editor-preview{position:relative;overflow:hidden}.editor-preview:before{content:"";position:absolute;width:180px;height:180px;background:#8b5cf6;filter:blur(80px);opacity:.35;right:-40px;top:-40px}
+.window{background:rgba(7,7,20,.7);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative}.dots{display:flex;gap:6px;margin-bottom:18px}.dots i{width:8px;height:8px;border-radius:50%;background:#817b9c}
+.mini-title{font-size:24px;font-weight:800}.lines{margin-top:16px;display:grid;gap:9px}.line{height:10px;border-radius:8px;background:rgba(255,255,255,.09)}.line.short{width:62%}.line.med{width:80%}
+section{padding:55px 0}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:24px}.section-head h2{font-size:32px;margin:0}.section-head p{color:var(--muted);margin:7px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.story{overflow:hidden;padding:0}.cover{height:185px;padding:18px;display:flex;align-items:end;background:linear-gradient(135deg,#40217a,#182d67);position:relative}
+.cover.two{background:linear-gradient(135deg,#782d63,#263c82)}.cover.three{background:linear-gradient(135deg,#154f63,#3e276c)}
+.cover:after{content:"✦";position:absolute;right:18px;top:14px;font-size:34px;color:rgba(255,255,255,.35)}
+.cover h3{font-size:25px;margin:0;max-width:85%}.story-body{padding:18px}.tag{display:inline-block;padding:5px 9px;border-radius:999px;background:rgba(139,92,246,.14);color:#cdbbff;font-size:12px;font-weight:800}.story p{color:var(--muted);line-height:1.55;font-size:14px}.meta{display:flex;justify-content:space-between;color:#9e98b8;font-size:13px;margin:15px 0}.story .btn{width:100%}
+.creator{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}.avatar{width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,#9d6cff,#53dfff);display:grid;place-items:center;font-size:25px;font-weight:900;color:#111}.creator h3{margin:0 0 5px}.creator p{margin:0;color:var(--muted)}.stats{display:flex;gap:25px;margin-top:12px;color:#aaa4c2;font-size:13px}.stats b{color:#fff}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}.tab{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#c8c2dd;cursor:pointer}.tab.active{background:rgba(139,92,246,.18);color:#fff;border-color:rgba(139,92,246,.4)}
+.creator-page{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.form{display:grid;gap:15px}.field label{display:block;font-size:13px;color:#c6c0d8;font-weight:700;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:rgba(0,0,0,.18);color:#fff;border-radius:13px;padding:13px;outline:none}.field textarea{min-height:105px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#8b5cf6}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);padding:8px 11px;border-radius:10px;color:#c4bed9;cursor:pointer;background:rgba(255,255,255,.04)}.chip.selected{background:rgba(139,92,246,.2);border-color:#8b5cf6;color:#fff}
+.feed{display:grid;gap:12px}.feed-item{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.035)}.feed-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(94,231,255,.1)}.feed-item p{margin:0;color:#c7c1d9;line-height:1.5}.feed-item small{color:#85809e}
+.empty{text-align:center;padding:42px 20px;border:1px dashed rgba(255,255,255,.16);border-radius:20px;color:var(--muted)}
+footer{padding:45px 0 70px;color:#77718e;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(3,2,10,.72);backdrop-filter:blur(8px);display:none;place-items:center;z-index:50;padding:20px}.modal.show{display:grid}.modal-box{width:min(470px,100%);padding:26px}.close{float:right;background:none;border:0;color:#aaa;font-size:24px;cursor:pointer}
+.mobile{display:none}
+@media(max-width:850px){.nav a:not(.signup){display:none}.mobile{display:block}.hero,.creator-page{grid-template-columns:1fr}.hero{padding-top:65px}.cards{grid-template-columns:1fr}.creator{grid-template-columns:auto 1fr}.creator .btn{grid-column:1/-1}.section-head{display:block}.nav{gap:12px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="container nav">
+    <div class="logo">❄ <span>FrostWrite</span></div>
+    <a href="#explore">Explore</a><a href="#create">Create Story</a><a href="#community">Community</a>
+    <a href="#" onclick="openModal('login');return false">Login</a>
+    <button class="btn primary signup" onclick="openModal('signup')">Sign Up</button>
+    <button class="mobile btn secondary" onclick="alert('Use the sections below to explore FrostWrite.')">☰</button>
+  </div>
+</nav>
+
+<main>
+<section class="container hero">
+  <div>
+    <span class="badge">✨ AI-assisted storytelling community</span>
+    <h1><span class="gradient">Create stories.<br>Discover worlds.<br>Follow creators.</span></h1>
+    <p>FrostWrite gives writers a welcoming place to turn ideas into stories. Use AI to brainstorm and write chapters, publish your work, discover new worlds, and build an audience that follows your journey.</p>
+    <div class="actions"><button class="btn primary" onclick="document.querySelector('#create').scrollIntoView()">Start Creating ✦</button><button class="btn secondary" onclick="document.querySelector('#explore').scrollIntoView()">Explore Stories</button></div>
+  </div>
+  <div class="glow-card editor-preview">
+    <div class="window"><div class="dots"><i></i><i></i><i></i></div><div class="tag">AI DRAFT • CHAPTER 04</div><div class="mini-title" style="margin-top:12px">The Last Stargazer</div><div class="lines"><div class="line"></div><div class="line med"></div><div class="line"></div><div class="line short"></div><div class="line"></div></div><button class="btn primary" style="margin-top:20px;width:100%">Generate Next Chapter ✨</button></div>
+  </div>
+</section>
+
+<section id="explore" class="container">
+  <div class="section-head"><div><h2>Featured stories</h2><p>Fresh worlds from writers worth following.</p></div><button class="btn secondary" onclick="alert('Explore mode is ready for your future story library.')">View all</button></div>
+  <div class="cards">
+    <article class="glow-card story"><div class="cover"><h3>The Last Stargazer</h3></div><div class="story-body"><span class="tag">Sci-Fi</span><p>A young astronomer finds a signal that seems to know her name.</p><div class="meta"><span>by NovaReed</span><span>♥ 2.4k · 👥 8.1k</span></div><button class="btn primary" onclick="readStory('The Last Stargazer')">Read Now</button></div></article>
+    <article class="glow-card story"><div class="cover two"><h3>Moonlit Academy</h3></div><div class="story-body"><span class="tag">Fantasy</span><p>At a secret school for dream-magic, one student can enter other people's memories.</p><div class="meta"><span>by LumaWrites</span><span>♥ 1.8k · 👥 5.7k</span></div><button class="btn primary" onclick="readStory('Moonlit Academy')">Read Now</button></div></article>
+    <article class="glow-card story"><div class="cover three"><h3>After the Rain</h3></div><div class="story-body"><span class="tag">Mystery</span><p>A quiet town wakes to find every clock frozen at the same impossible time.</p><div class="meta"><span>by RowanInk</span><span>♥ 3.1k · 👥 10.2k</span></div><button class="btn primary" onclick="readStory('After the Rain')">Read Now</button></div></article>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-head"><div><h2>Creator spotlight</h2><p>Meet someone building a world of their own.</p></div></div>
+  <div class="glow-card creator">
+    <div class="avatar">NR</div><div><h3>NovaReed</h3><p>Science-fiction writer, worldbuilder, and professional collector of strange ideas.</p><div class="stats"><span><b>18.6k</b> followers</span><span><b>14</b> stories</span><span><b>87</b> chapters</span></div></div>
+    <button id="followBtn" class="btn primary" onclick="toggleFollow()">Follow +</button>
+  </div>
+</section>
+
+<section id="create" class="container">
+  <div class="section-head"><div><h2>Story creator</h2><p>Start with a spark. FrostWrite helps you shape the next chapter.</p></div></div>
+  <div class="creator-page">
+    <div class="glow-card form">
+      <div class="field"><label>Story title</label><input id="title" placeholder="e.g. The City Above the Clouds"></div>
+      <div class="field"><label>Story description</label><textarea id="desc" placeholder="What is your story about?"></textarea></div>
+      <div class="field"><label>Genre</label><div class="chips" id="genres"><span class="chip selected">Fantasy</span><span class="chip">Sci-Fi</span><span class="chip">Mystery</span><span class="chip">Adventure</span><span class="chip">Romance</span><span class="chip">Horror</span></div></div>
+      <div class="field"><label>Characters</label><input id="chars" placeholder="Mira, a curious inventor; Sol, a talking fox"></div>
+      <div class="field"><label>Writing style</label><select id="style"><option>Cinematic & descriptive</option><option>Fast-paced & adventurous</option><option>Cozy & character-focused</option><option>Dark & mysterious</option><option>Funny & energetic</option></select></div>
+      <button class="btn primary" onclick="generateChapter()">Generate Next Chapter with AI ✨</button>
+      <div id="result" class="empty">Your AI chapter preview will appear here.</div>
+    </div>
+    <div class="glow-card">
+      <h3>Keep your creative space comfortable</h3>
+      <p style="color:var(--muted);line-height:1.7">You control what you publish. Draft privately, edit before sharing, and choose who you want to follow. Community tools are designed around positive, respectful creative feedback.</p>
+      <div class="feed">
+        <div class="feed-item"><div class="feed-icon">🛡️</div><div><p>Private drafts stay private.</p><small>Publish only when you're ready.</small></div></div>
+        <div class="feed-item"><div class="feed-icon">💬</div><div><p>Chapter comments</p><small>Share feedback and celebrate writers.</small></div></div>
+        <div class="feed-item"><div class="feed-icon">🔔</div><div><p>Creator notifications</p><small>Know when writers you follow publish.</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="community" class="container">
+  <div class="section-head"><div><h2>Community feed</h2><p>See what the writers you follow are creating.</p></div></div>
+  <div class="glow-card">
+    <div class="tabs"><button class="tab active">Following</button><button class="tab">Trending</button><button class="tab">New</button></div>
+    <div class="feed">
+      <div class="feed-item"><div class="avatar" style="width:44px;height:44px;border-radius:13px;font-size:14px">LR</div><div><p><b>LumaWrites</b> published Chapter 9 of <b>Moonlit Academy</b>.</p><small>12 minutes ago · ♥ 143 · 💬 28 · 🔖 Save</small></div></div>
+      <div class="feed-item"><div class="avatar" style="width:44px;height:44px;border-radius:13px;font-size:14px">RI</div><div><p><b>RowanInk</b> shared a note about the mystery behind <b>After the Rain</b>.</p><small>1 hour ago · ♥ 89 · 💬 17 · 🔖 Save</small></div></div>
+      <div class="feed-item"><div class="feed-icon">✨</div><div><p><b>Your reading list is ready.</b></p><small>Follow authors or save stories to personalize your feed.</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-head"><div><h2>Your library</h2><p>Everything you save, follow, and read in one place.</p></div></div>
+  <div class="cards">
+    <div class="glow-card"><h3>🔖 Saved Stories</h3><p style="color:var(--muted)">Stories you bookmark will appear here.</p><div class="empty">No saved stories yet.<br>Explore a story and tap Save.</div></div>
+    <div class="glow-card"><h3>👥 Followed Authors</h3><p style="color:var(--muted)">Keep up with writers you love.</p><div class="empty">No followed authors yet.<br>Find a creator to follow.</div></div>
+    <div class="glow-card"><h3>🕘 Reading History</h3><p style="color:var(--muted)">Pick up where you left off.</p><div class="empty">Your reading history is empty.<br>Read a story to get started.</div></div>
+  </div>
+</section>
+</main>
+
+<footer>❄ FrostWrite · A friendly home for stories, ideas, and the people who create them.</footer>
+
+<div class="modal" id="modal"><div class="glow-card modal-box"><button class="close" onclick="closeModal()">×</button><h2 id="modalTitle">Welcome to FrostWrite</h2><p style="color:var(--muted)">This front-end demo is ready to connect to a real account system.</p><div class="form"><input class="field" style="padding:13px" placeholder="Email"><input class="field" style="padding:13px" placeholder="Password" type="password"><button class="btn primary" onclick="closeModal();alert('Demo complete! Connect your backend here.')">Continue</button></div></div></div>
+
+<script>
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));c.classList.add('selected')});
+function openModal(type){document.getElementById('modalTitle').textContent=type==='signup'?'Create your FrostWrite account':'Welcome back to FrostWrite';document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function toggleFollow(){let b=document.getElementById('followBtn');b.textContent=b.textContent.includes('Follow')?'Following ✓':'Follow +';}
+function readStory(name){alert('Opening "'+name+'". A real app would route to the story reader here.')}
+function generateChapter(){
+ const title=document.getElementById('title').value||'Untitled Story';
+ const desc=document.getElementById('desc').value||'A new adventure begins.';
+ const style=document.getElementById('style').value;
+ document.getElementById('result').innerHTML='<strong>AI Chapter Preview</strong><br><br><span style="color:#c8c2da">Chapter 1: The Beginning<br><br>'+title+' begins with '+desc+' The first scene unfolds in a '+style.toLowerCase()+' voice, leaving a doorway open for the next chapter...</span><br><br><button class="btn secondary" onclick="alert(\'Draft saved locally in this demo.\')">Save Draft</button>';
+}
+</script>
+</body>
+</html>
